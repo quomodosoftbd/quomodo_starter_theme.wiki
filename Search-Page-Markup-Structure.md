@@ -7,12 +7,10 @@
                 <div class="col-xs-12"><!-- Inner Header Column -->
                     <div class="qs__page__inner__header qs__search"><!-- Inner Header -->
                         <h3 class="qs__inner__header__title">
-                            ```php
 <?php
                                 /* translators: %s: search query. */
                                 printf( esc_html__( 'Search Results for: %s', 'quomodo_starter_theme_prefix' ), '<span>' . get_search_query() . '</span>' );
                             ?>
-```
                         </h3>
                     </div><!-- Inner Header End -->
                 </div><!-- Inner Header Columns End -->

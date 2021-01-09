@@ -24,9 +24,11 @@
 		</div>
 	</div>
 </main><!-- #main -->
-
+```
 
 ```php
+
+### Page Content Template Markup
 <?php
 /**
  * Template part for displaying page content in page.php

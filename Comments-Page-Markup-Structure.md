@@ -1,4 +1,26 @@
 ```html
+<?php
+/**
+ * The template for displaying comments
+ *
+ * This is the template that displays the area of the page that contains both the current comments
+ * and the comment form.
+ *
+ * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
+ *
+ * @package Q_Blog_Starter
+ */
+
+/*
+ * If the current post is protected by a password and
+ * the visitor has not yet entered the password we will
+ * return early without loading the comments.
+ */
+if ( post_password_required() ) {
+	return;
+}
+?>
+
 <div class="qs__blog__comments__container"> <!-- Comments Container Start -->
 
 	<div id="qs__blog__comments" class="qs__blog__comments__area"> <!-- Comments Area Start -->
@@ -29,16 +51,17 @@
 			</div>
 
 			<div class="qs__blog__comments__lists__area"><!-- Comments list Area Start -->
-				<ol class="qs__blog__comments__list"><!-- Comments list Start -->
+				<div class="qs__blog__comments__list"><!-- Comments list Start -->
 					<?php
 						wp_list_comments(
 							array(
-								'style'      => 'ol',
+								'style'      => 'div',
 								'short_ping' => true,
+								'walker'     => new quomodo_starter_theme_prefix_Custom_Walker_Comment(),
 							)
 						);
 					?>
-				</ol><!-- Comments list End -->
+				</div><!-- Comments list End -->
 			</div><!-- Comments list Area End -->
 
 			<div class="qs__blog__comments__pagination">
